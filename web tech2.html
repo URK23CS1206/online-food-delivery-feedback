@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Online Food Delivery — Feedback Form</title>
+  <style>
+    /* Simple, clean styling */
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 28px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 900px;
+      max-width: 96%;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(15,23,42,0.08);
+      padding: 24px;
+    }
+    h1 { margin: 0 0 12px 0; font-size: 1.6rem; }
+    fieldset {
+      border: 1px solid #e6eef6;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    legend { font-weight: 600; padding: 0 6px; }
+    .row { display:flex; gap: 14px; flex-wrap:wrap; }
+    .col { flex: 1 1 260px; min-width: 220px; display:flex; flex-direction:column; }
+    label { font-size: 0.9rem; margin-bottom: 6px; }
+    input[type="text"], input[type="email"], input[type="tel"],
+    input[type="password"], input[type="url"], input[type="search"],
+    input[type="number"], input[type="date"], select, textarea {
+      padding: 8px 10px;
+      border: 1px solid #d1e3f8;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    textarea { min-height: 120px; resize:vertical; }
+    .controls { display:flex; gap:10px; margin-top: 10px; }
+    button, input[type="submit"], input[type="reset"] {
+      padding: 8px 12px; border-radius: 8px; cursor:pointer; border: none;
+    }
+    input[type="submit"] { background: #0ea5a4; color: white; }
+    input[type="reset"] { background: #f3f4f6; }
+    .helper { font-size: 0.85rem; color:#475569; margin-top:6px; }
+    .inline { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    .small { font-size:0.9rem; color:#64748b; }
+    .progress-wrap { margin-bottom: 10px; }
+    .file-info { font-size: 0.9rem; color:#475569; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <main class="container" aria-label="Online Food Delivery Feedback Form">
+    <h1>Online Food Delivery — Customer Feedback</h1>
+    <p class="small">Please fill all required fields and submit your feedback. HTML5 validation is enabled.</p>
+
+    <!-- Progress showing completion -->
+    <div class="progress-wrap" aria-hidden="false">
+      <label for="form-progress" class="small">Form completion</label>
+      <progress id="form-progress" value="0" max="100"></progress>
+      <div id="progress-percent" class="small">0%</div>
+    </div>
+
+    <!-- Single form for the page -->
+    <form action="/serverlogic" method="post" enctype="multipart/form-data" id="feedbackForm" novalidate>
+      <!-- Personal info -->
+      <fieldset>
+        <legend>Customer Information</legend>
+        <div class="row">
+          <div class="col">
+            <label for="custname">Full name</label>
+            <input id="custname" name="custname" type="text" placeholder="e.g., Priya Sharma" maxlength="60" required autofocus>
+            <div class="helper">Max 60 characters.</div>
+          </div>
+
+          <div class="col">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            <div class="helper">We'll use this to respond if needed.</div>
+          </div>
+
+          <div class="col">
+            <label for="phone">Mobile number</label>
+            <input id="phone" name="phone" type="tel" placeholder="10-digit mobile" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" required
+                   title="Enter a 10-digit mobile number (digits only)">
+            <div class="helper">Digits only, e.g., 9876543210</div>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:12px;">
+          <div class="col">
+            <label for="acctpass">Account password (for demo only)</label>
+            <input id="acctpass" name="password" type="password" placeholder="Choose a strong password" minlength="6" maxlength="32" required>
+            <div class="helper">6–32 characters.</div>
+          </div>
+
+          <div class="col">
+            <label for="website">Profile / restaurant URL (optional)</label>
+            <input id="website" name="website" type="url" placeholder="https://example.com" >
+            <div class="helper">Provide a link if relevant (optional).</div>
+          </div>
+
+          <div class="col">
+            <label for="orderid">Order ID</label>
+            <input id="orderid" name="orderid" type="search" placeholder="Search or paste order ID" required>
+            <div class="helper">Use search field for quick order lookup.</div>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Order details -->
+      <fieldset>
+        <legend>Order & Delivery</legend>
+        <div class="row">
+          <div class="col">
+            <label for="delivery-date">Delivery date</label>
+            <input id="delivery-date" name="delivery_date" type="date" required>
+          </div>
+
+          <div class="col">
+            <label for="rating">Rating (1-5)</label>
+            <input id="rating" name="rating" type="number" min="1" max="5" placeholder="3" required>
+            <div class="helper">1 = worst, 5 = best</div>
+          </div>
+
+          <div class="col">
+            <label>Delivery experience</label>
+            <div class="inline" role="radiogroup" aria-label="Delivery experience">
+              <label><input type="radio" name="delivery_exp" value="Excellent" required> Excellent</label>
+              <label><input type="radio" name="delivery_exp" value="Good"> Good</label>
+              <label><input type="radio" name="delivery_exp" value="Average"> Average</label>
+              <label><input type="radio" name="delivery_exp" value="Poor"> Poor</label>
+            </div>
+            <div class="helper">Choose one</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label>What did you like? (select any)</label>
+          <div class="inline" aria-label="Features liked">
+            <label><input type="checkbox" name="like_fast" value="Fast delivery"> Fast delivery</label>
+            <label><input type="checkbox" name="like_packed" value="Good packaging"> Good packaging</label>
+            <label><input type="checkbox" name="like_taste" value="Food taste"> Food taste</label>
+            <label><input type="checkbox" name="like_price" value="Value for money"> Value for money</label>
+            <label><input type="checkbox" name="like_support" value="Customer support"> Customer support</label>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label for="cuisines">Favorite cuisine (choose)</label>
+          <select id="cuisines" name="cuisine" required>
+            <option value="">-- choose one --</option>
+            <option value="north_indian">North Indian</option>
+            <option value="south_indian">South Indian</option>
+            <option value="chinese">Chinese</option>
+            <option value="italian">Italian</option>
+            <option value="street_food">Street Food</option>
+            <option value="others">Others</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <!-- Feedback -->
+      <fieldset>
+        <legend>Detailed Feedback</legend>
+
+        <label for="comments">Your feedback</label>
+        <textarea id="comments" name="comments" placeholder="Tell us what went well or what we can improve..." required maxlength="2000"></textarea>
+
+        <div style="margin-top:12px;">
+          <label for="receipt">Upload order receipt / photo (optional)</label>
+          <input id="receipt" name="receipt" type="file" accept="image/*,.pdf">
+          <div id="fileInfo" class="file-info">No file chosen.</div>
+        </div>
+      </fieldset>
+
+      <!-- Consent and actions -->
+      <fieldset>
+        <legend>Consent</legend>
+        <label><input type="checkbox" name="newsletter" value="yes" required> I agree to be contacted about my feedback (required)</label>
+        <div class="helper">We will not share your details publicly.</div>
+      </fieldset>
+
+      <div class="controls" aria-hidden="false">
+        <input type="submit" value="Submit feedback">
+        <input type="reset" value="Reset form">
+      </div>
+    </form>
+
+    <footer style="margin-top:14px; font-size:0.9rem; color:#64748b;">
+      <p>Built with HTML5 form validation. Fields marked required must be filled before submission.</p>
+    </footer>
+  </main>
+
+  <script>
+    // JS to update the progress bar based on required field completion.
+    (function () {
+      const form = document.getElementById('feedbackForm');
+      const progress = document.getElementById('form-progress');
+      const percent = document.getElementById('progress-percent');
+      const fileInput = document.getElementById('receipt');
+      const fileInfo = document.getElementById('fileInfo');
+
+      // Collect all required form controls we want to track:
+      const trackedSelectors = [
+        'input[required]:not([type="hidden"])',
+        'textarea[required]',
+        'select[required]'
+      ];
+      function getTrackedElements() {
+        const list = form.querySelectorAll(trackedSelectors.join(','));
+        // Convert to array and filter out disabled elements
+        return Array.from(list).filter(el => !el.disabled);
+      }
+
+      function updateProgress() {
+        const elements = getTrackedElements();
+        const total = elements.length || 1;
+        let filled = 0;
+        elements.forEach(el => {
+          if (el.type === 'radio') {
+            // count a radio group as filled if any in group is checked
+            const radios = form.querySelectorAll('input[name="'+el.name+'"]');
+            if (Array.from(radios).some(r => r.checked)) filled++;
+            // skip other radios in same group
+            // to avoid double counting, ignore others by marking dataset
+            radios.forEach(r => r.dataset._counted = 'true');
+          } else if (el.type === 'checkbox') {
+            // treat each required checkbox as filled if checked
+            if (el.checked) filled++;
+          } else if (el.tagName.toLowerCase() === 'select') {
+            if (el.value && el.value !== '') filled++;
+          } else if (el.value && el.value.trim() !== '') {
+            filled++;
+          }
+        });
+
+        // normalize to percent
+        const pct = Math.round( (filled / total) * 100 );
+        progress.max = 100;
+        progress.value = pct;
+        percent.textContent = pct + '%';
+      }
+
+      // update when inputs change
+      form.addEventListener('input', updateProgress);
+      form.addEventListener('change', updateProgress);
+      form.addEventListener('reset', function () {
+        setTimeout(updateProgress, 10); // let reset occur
+        fileInfo.textContent = 'No file chosen.';
+      });
+
+      // file input preview name
+      fileInput.addEventListener('change', function () {
+        if (fileInput.files && fileInput.files.length > 0) {
+          fileInfo.textContent = 'Selected: ' + fileInput.files[0].name;
+        } else {
+          fileInfo.textContent = 'No file chosen.';
+        }
+        updateProgress();
+      });
+
+      // On submit, let HTML5 validation run; add a final check to prevent accidental submit if not valid
+      form.addEventListener('submit', function (e) {
+        // Let browser perform its validation UI first. But also prevent if invalid.
+        if (!form.checkValidity()) {
+          // show built-in validation UI
+          form.reportValidity();
+          e.preventDefault();
+          return false;
+        }
+        // otherwise form will be submitted to /serverlogic (as required)
+      });
+
+      // initial progress
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
